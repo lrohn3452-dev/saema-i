@@ -706,8 +706,8 @@ function showP(i){
   <div class="m"><span>정격 전압 · 방식</span><em>${p[2]}<small>V · ${p[3]==3?'3상':'단상'}</small></em></div>
   <div class="m"><span>예상 전류 (역률 ${p[4]})</span><em>${fmt(I)}<small>A</small></em></div>
   ${dol?`<div class="m"><span>직입 기동 전류 (참고, 6~7배)</span><em>${fmt(I*6)}~${fmt(I*7)}<small>A</small></em></div>`:inv?`<div class="m"><span>인버터 기동 전류 (참고, 정격의 1.5배 이하)</span><em>${fmt(I*1.5)}<small>A 이하</small></em></div>`:''}
-  <div class="m"><span>차단기 · 전선 (KEC 212.4.1${dol?', 전동기 직입':inv?', 인버터 1차측':''})</span><em>${r?r.br+'A · '+(r.w?r.w[0]+'SQ':'검토 필요'):'전문가 검토'}</em></div>
-  <p class="note">${mot?'전동기는 정격전류의 125% 이상 허용전류 전선, 전동기 보호용 차단기(MCCB+과부하계전기 또는 MPCB)로 검토하세요. 11kW 이상은 Y-Δ·소프트스타터·인버터 기동을 검토하세요. ':''}동력 케이블은 CV·F-CV 등 케이블 종류, 트레이·덕트 포설 방식, 묶음 감소계수와 전압강하로 별도 선정해야 합니다. 값은 일반 예시이므로 명판을 확인하세요.</p>
+  <div class="m"><span>차단기 · 전선 참고값 (KEC 212.4.1${dol?' + 전동기 회로 관행':inv?' · 인버터 1차측':''}) · 최종은 ${inv?'인버터 제조사 권장값':dol?'제조사 조합표':'설계 검토'}</span><em>${r?r.br+'A · '+(r.w?r.w[0]+'SQ':'검토 필요'):'전문가 검토'}</em></div>
+  <p class="note">${inv?'인버터 1차측 차단기와 전선은 고조파로 입력 전류가 계산보다 커질 수 있어 인버터 제조사 권장값을 쓰세요. ':''}${mot?'전동기는 정격전류의 125% 이상 허용전류 전선, 전동기 보호용 차단기(MCCB+과부하계전기 또는 MPCB)로 검토하세요. 11kW 이상은 Y-Δ·소프트스타터·인버터 기동을 검토하세요. ':''}동력 케이블은 CV·F-CV 등 케이블 종류, 트레이·덕트 포설 방식, 묶음 감소계수와 전압강하로 별도 선정해야 합니다. 값은 일반 예시이므로 명판을 확인하세요.</p>
   <div class="btns"><button class="btn" id="lA" style="background:var(--amber);border-color:var(--amber);color:#0f1b26">전력 계산기로</button></div></div>`;
   $('lA').onclick=()=>{phase=p[3];document.querySelectorAll('#ph button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==phase));$('pW').value=Math.round(p[1]/p[5]);$('pU').value=1;$('pV').value=p[2];$('pI').value=$('pR').value='';$('pF').value=p[4];$('pGo').click();jump('power')};
 }
