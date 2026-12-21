@@ -630,7 +630,7 @@ function wTable(){const c=wCond(),T=kIz(c.meth,c.n,c.ins,c.temp,c.grp),A2=KAMP[c
   $('wTh').textContent=`${KINS[c.ins]} · ${KMETH[c.meth]} · 주위 ${c.temp}℃ · ${c.grp}회로 → 보정계수 Ct ${T.ct} × Cg ${T.cg} = ${Math.round(T.ct*T.cg*1000)/1000}. 표: IEC 60364-5-52 B.52.4·B.52.5(트레이 B.52.10·B.52.12), 보정 B.52.14·B.52.17·B.52.20.`}
 ['wM','wPh','wMeth','wIns','wTemp','wG'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='wM')return;wTable()}));
 $('wM').onchange=wMode;wMode();
-function pick(I){const r=wSel(I,wCond(),$('wU').value==='motor');return r&&r.A?{br:r.In,w:[r.A,r.Iz,r.Iz]}:null}
+function pick(I,mot){const r=wSel(I,wCond(),mot===undefined?$('wU').value==='motor':mot);return r&&r.A?{br:r.In,w:[r.A,r.Iz,r.Iz]}:null}
 function wSel(I,c,mot){
   const T=kIz(c.meth,c.n,c.ins,c.temp,c.grp),need=mot?(I<=50?1.25:1.1)*I:null,In=KBRK.find(b=>b>=(mot?2.5*I:I));
   if(!In)return{I,In:null,T,need};
@@ -694,19 +694,19 @@ $('sCopy').onclick=()=>{let t='[SAEMA-I 안전 점검 결과]\n';C.forEach((g,gi
 renderSafety();
 
 /* 설비 사양 찾기 (이름, 정격출력W, 전압, 상, 역률, 효율, 종류 m=전동기 r=저항 e=기타) */
-const P=[['3상 유도전동기 2.2kW',2200,380,3,0.82,0.87,'m'],['3상 유도전동기 5.5kW',5500,380,3,0.84,0.89,'m'],['3상 유도전동기 11kW',11000,380,3,0.85,0.91,'m'],['3상 유도전동기 22kW',22000,380,3,0.86,0.925,'m'],['3상 유도전동기 37kW',37000,380,3,0.86,0.93,'m'],['3상 유도전동기 55kW',55000,380,3,0.87,0.94,'m'],['원심 펌프 15kW',15000,380,3,0.86,0.915,'m'],['배기 송풍기 18.5kW',18500,380,3,0.86,0.92,'m'],['벨트 컨베이어 7.5kW',7500,380,3,0.84,0.9,'m'],['공기압축기 37kW',37000,380,3,0.86,0.93,'m'],['냉각탑 팬 7.5kW',7500,380,3,0.84,0.9,'m'],['천장 크레인 권상 15kW',15000,380,3,0.8,0.88,'m'],['인버터 구동 전동기 30kW',30000,380,3,0.95,0.93,'m'],['공정용 전기 히터 30kW',30000,380,3,1,1,'r'],['아크 용접기 (정격입력 15kW)',15000,380,3,0.7,1,'e'],['제어반 전원 (PLC·계장) 2kW',2000,220,1,0.9,1,'e'],['UPS 10kVA (출력 9kW)',9000,380,3,0.9,0.93,'e'],['공장 LED 투광등 30개 (4.5kW)',4500,220,1,0.95,1,'e']];
+const P=[['3상 유도전동기 2.2kW',2200,380,3,0.82,0.87,'m'],['3상 유도전동기 5.5kW',5500,380,3,0.84,0.89,'m'],['3상 유도전동기 11kW',11000,380,3,0.85,0.91,'m'],['3상 유도전동기 22kW',22000,380,3,0.86,0.925,'m'],['3상 유도전동기 37kW',37000,380,3,0.86,0.93,'m'],['3상 유도전동기 55kW',55000,380,3,0.87,0.94,'m'],['원심 펌프 15kW',15000,380,3,0.86,0.915,'m'],['배기 송풍기 18.5kW',18500,380,3,0.86,0.92,'m'],['벨트 컨베이어 7.5kW',7500,380,3,0.84,0.9,'m'],['공기압축기 37kW',37000,380,3,0.86,0.93,'m'],['냉각탑 팬 7.5kW',7500,380,3,0.84,0.9,'m'],['천장 크레인 권상 15kW',15000,380,3,0.8,0.88,'m'],['인버터 구동 전동기 30kW',30000,380,3,0.95,0.93,'i'],['공정용 전기 히터 30kW',30000,380,3,1,1,'r'],['아크 용접기 (정격입력 15kW)',15000,380,3,0.7,1,'e'],['제어반 전원 (PLC·계장) 2kW',2000,220,1,0.9,1,'e'],['UPS 10kVA (출력 9kW)',9000,380,3,0.9,0.93,'e'],['공장 LED 투광등 30개 (4.5kW)',4500,220,1,0.95,1,'e']];
 const LCAT=[['전동기',[0,1,2,3,4,5]],['펌프 · 송풍 · 반송',[6,7,8,9,10,11,12]],['열 · 용접 · 전원 · 조명',[13,14,15,16,17]]];
 const lCur=p=>{const k=p[3]==3?Math.sqrt(3):1;return p[1]/p[5]/(k*p[2]*p[4])};
-$('lChips').innerHTML=LCAT.map(([t,ix])=>`<div class="hub-cat"><h3>${t}</h3><div class="hub-grid">${ix.map(i=>{const p=P[i],I=lCur(p);return `<button type="button" class="hub-card lk-card" data-i="${i}" aria-pressed="false"><span class="hub-code">${p[3]==3?'3상':'단상'} ${p[2]}V · ${fmt(p[1]/1000)}kW</span><b>${p[0]}</b><p>예상 전류 약 ${+I.toFixed(1)}A${p[6]==='m'?`<br>직입 기동 약 ${Math.round(I*6)}~${Math.round(I*7)}A`:''}</p><span class="quick-arrow">↗</span></button>`}).join('')}</div></div>`).join('');
+$('lChips').innerHTML=LCAT.map(([t,ix])=>`<div class="hub-cat"><h3>${t}</h3><div class="hub-grid">${ix.map(i=>{const p=P[i],I=lCur(p);return `<button type="button" class="hub-card lk-card" data-i="${i}" aria-pressed="false"><span class="hub-code">${p[3]==3?'3상':'단상'} ${p[2]}V · ${fmt(p[1]/1000)}kW</span><b>${p[0]}</b><p>예상 전류 약 ${+I.toFixed(1)}A${p[6]==='m'?`<br>직입 기동 약 ${Math.round(I*6)}~${Math.round(I*7)}A`:p[6]==='i'?`<br>인버터 기동 약 ${Math.round(I*1.5)}A 이하`:''}</p><span class="quick-arrow">↗</span></button>`}).join('')}</div></div>`).join('');
 function showP(i){
-  const p=P[i],k=p[3]==3?Math.sqrt(3):1,inW=p[1]/p[5],I=inW/(k*p[2]*p[4]),r=pick(I),mot=p[6]==='m';
+  const p=P[i],k=p[3]==3?Math.sqrt(3):1,inW=p[1]/p[5],I=inW/(k*p[2]*p[4]),dol=p[6]==='m',inv=p[6]==='i',mot=dol||inv,r=pick(I,dol);
   $('lRes').innerHTML=`<div class="meter" style="margin-top:8px"><h3>${p[0]}</h3>
   <div class="m"><span>${mot?'정격 출력':'정격 전력'}</span><em>${fmt(p[1]/1000)}<small>kW</small></em></div>
   ${p[5]<1?`<div class="m"><span>입력 전력 (효율 ${p[5]} 가정)</span><em>${fmt(inW/1000)}<small>kW</small></em></div>`:''}
   <div class="m"><span>정격 전압 · 방식</span><em>${p[2]}<small>V · ${p[3]==3?'3상':'단상'}</small></em></div>
   <div class="m"><span>예상 전류 (역률 ${p[4]})</span><em>${fmt(I)}<small>A</small></em></div>
-  ${mot?`<div class="m"><span>직입 기동 전류 (참고, 6~7배)</span><em>${fmt(I*6)}~${fmt(I*7)}<small>A</small></em></div>`:''}
-  <div class="m"><span>차단기 · 전선 단순 비교</span><em>${r?r.br+'A · '+(r.w?r.w[0]+'SQ':'검토 필요'):'전문가 검토'}</em></div>
+  ${dol?`<div class="m"><span>직입 기동 전류 (참고, 6~7배)</span><em>${fmt(I*6)}~${fmt(I*7)}<small>A</small></em></div>`:inv?`<div class="m"><span>인버터 기동 전류 (참고, 정격의 1.5배 이하)</span><em>${fmt(I*1.5)}<small>A 이하</small></em></div>`:''}
+  <div class="m"><span>차단기 · 전선 (KEC 212.4.1${dol?', 전동기 직입':inv?', 인버터 1차측':''})</span><em>${r?r.br+'A · '+(r.w?r.w[0]+'SQ':'검토 필요'):'전문가 검토'}</em></div>
   <p class="note">${mot?'전동기는 정격전류의 125% 이상 허용전류 전선, 전동기 보호용 차단기(MCCB+과부하계전기 또는 MPCB)로 검토하세요. 11kW 이상은 Y-Δ·소프트스타터·인버터 기동을 검토하세요. ':''}동력 케이블은 CV·F-CV 등 케이블 종류, 트레이·덕트 포설 방식, 묶음 감소계수와 전압강하로 별도 선정해야 합니다. 값은 일반 예시이므로 명판을 확인하세요.</p>
   <div class="btns"><button class="btn" id="lA" style="background:var(--amber);border-color:var(--amber);color:#0f1b26">전력 계산기로</button></div></div>`;
   $('lA').onclick=()=>{phase=p[3];document.querySelectorAll('#ph button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==phase));$('pW').value=Math.round(p[1]/p[5]);$('pU').value=1;$('pV').value=p[2];$('pI').value=$('pR').value='';$('pF').value=p[4];$('pGo').click();jump('power')};
