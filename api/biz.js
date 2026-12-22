@@ -186,11 +186,32 @@ async function viaAiSearch(W, lng, lat, radius, place) {
     }, 52000, false);
     text = (j.content || []).filter((c) => c && c.type === 'text').map((c) => c.text || '').join('');
   } else {
-    const j = await post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(W.model)}:generateContent?key=${encodeURIComponent(W.key)}`, {}, {
-      systemInstruction: { parts: [{ text: SEARCH_SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      tools: [{ google_search: {} }], generationConfig: { maxOutputTokens: 3000 },
-    }, 52000, false);
-    text = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts || []).map((p) => p.text || '').join('');
+    // 기본 모델이 한도 초과(429)·지연·이름 오류면 예비 모델(AI_FALLBACK, 기본 gemini-flash-lite-latest)로 한 번 더 찾아요.
+    // 한도 초과가 확인된 모델은 이 서버 인스턴스에서 10분 동안 건너뛰어 헛걸음을 줄여요.
+    const fb = process.env.AI_FALLBACK || 'gemini-flash-lite-latest';
+    const models = [W.model, fb].filter((m, i, a) => m && a.indexOf(m) === i && !(capped.get(m) > Date.now()));
+    if (!models.length) models.push(fb);
+    const t0 = Date.now();
+    let last = null;
+    for (let i = 0; i < models.length; i++) {
+      const left = 54000 - (Date.now() - t0);
+      if (left < 8000) break;
+      try {
+        const j = await post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(models[i])}:generateContent?key=${encodeURIComponent(W.key)}`, {}, {
+          systemInstruction: { parts: [{ text: SEARCH_SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          tools: [{ google_search: {} }], generationConfig: { maxOutputTokens: 3000 },
+        }, i < models.length - 1 ? Math.min(30000, left) : left, false);
+        text = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts || []).map((p) => p.text || '').join('');
+        last = null;
+        break;
+      } catch (e) {
+        last = e;
+        if (e && e.upstream === 429) capped.set(models[i], Date.now() + 600000);
+        if (!['AI_BUSY', 'AI_TIMEOUT', 'AI_MODEL'].includes(e && e.code)) throw e;
+        console.error('[biz] search model failed', models[i], e.code, e.upstream);
+      }
+    }
+    if (last) throw last;
   }
   const j = parseJson(text);
   const g = j && j.groups && typeof j.groups === 'object' ? j.groups : null;
@@ -217,6 +238,9 @@ function cleanPhone(v) {
   const n = t.replace(/\D/g, '').length;
   return n >= 7 && n <= 15 ? t : '';
 }
+
+// 한도 초과(429)가 난 모델 → 다시 써 볼 시각
+const capped = new Map();
 
 // AI를 부르는 요청 수 제한: 한 서버 인스턴스에서 1분에 30번까지 (남용으로 AI 비용이 새지 않게)
 const hits = [];
