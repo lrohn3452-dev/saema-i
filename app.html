@@ -618,7 +618,8 @@ main .f .seg.seg-sel button{flex:1;min-height:34px!important;height:34px!importa
 .meter .m em{font-size:25px!important;font-weight:800!important}
 @media (max-width:560px){.meter .m em{font-size:22px!important}}
 #plans .pl-bill{background:#fdf3ea!important;border:1px solid #efd3bd;padding:3px!important}
-#plans .pl-bill button{font-size:15px!important;font-weight:700!important;padding:5px 18px!important;color:#a8602f!important}
+#plans .pl-bill button{font-size:15px!important;font-weight:700!important;min-height:36px!important;height:36px!important;margin:0!important;padding:0 18px!important;display:inline-flex;align-items:center;position:relative;color:#a8602f!important}
+#plans .pl-bill button::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
 #plans .pl-bill button:hover{background:#fae4d2}
 #plans .pl-bill button.on{background:#d58b5e!important;color:#fff!important;box-shadow:none!important}
 </style>
