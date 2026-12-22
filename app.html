@@ -540,6 +540,28 @@ main input[type=search]:focus-visible,main input[type=text]:focus-visible,main i
 @media(pointer:coarse),(max-width:720px){.sidebar nav a,.nav-find{height:44px;min-height:44px}.ng-head{min-height:40px}}
 @media(max-width:720px){.sidebar{overflow-y:auto;overscroll-behavior:contain}.sidebar nav{flex:none;overflow:visible}.side-brand{flex:none}}
 @media(max-height:820px){.side-brand{height:56px}.plan-pill .pp-user small{display:none}.side-bottom small{display:none}}
+
+/* 2026-12-22 화면 다듬기 */
+#ref details:not(#kecb)>summary{display:flex;align-items:center;min-height:56px;list-style:none;padding:0 4px;font-weight:700}
+#ref details:not(#kecb)>summary::-webkit-details-marker{display:none}
+#ref details:not(#kecb)>summary::before{content:"▶";font-size:.75em;margin-right:8px}
+#ref details:not(#kecb)[open]>summary::before{content:"▼"}
+.meter{background:#fff!important;color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 3px rgba(17,30,43,.04)}
+.meter h3{color:#3d4a57;font-weight:700}
+.meter .m{border-top-color:#edf0f3}
+.meter .m span{color:#5b6772}
+.meter .m em{color:#d67b42}
+.meter .m em small{color:#8a96a3}
+.meter .note,.meter p{color:#6a7782}
+.meter .btn.ghost{color:#263442!important;border-color:#d5dce3!important;background:#fff}
+.meter .btn.ghost:hover{background:#f6f8fa}
+.grid:has(>.meter){align-items:stretch}
+.grid>.meter{display:flex;flex-direction:column}
+.grid>.meter>:last-child{margin-top:auto;padding-top:14px}
+#law .page-head .lead,#reports>.lead,#risk>.lead{max-width:none}
+.hm-flow{column-gap:30px}
+.hm-flow li:not(:last-child)::after{right:-20px}
+.card-heading p,.kp{word-break:keep-all}
 </style>
 <script>
 /* SAEMA-I 저장소 연결: QR 공유용 db·assets·downloads (Vercel Blob, /api/share · /api/upload) */
@@ -599,7 +621,7 @@ main input[type=search]:focus-visible,main input[type=text]:focus-visible,main i
 </div></div></div>
 <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
   <div class="side-brand"><span class="brand-mark"><img src="img/bolt.png" alt="" width="34" height="34"></span><div><strong>SAEMA-I</strong><small>전기 작업 도우미</small></div><button class="side-close" id="closeMenu" aria-label="메뉴 닫기">×</button></div>
-  <nav aria-label="도구 탐색"><div class="nav-top"><a href="#home" title="작업 흐름과 최근 작업을 한눈에"><span class="nav-icon">⌂</span><span class="nav-text">시작하기</span></a><button type="button" class="nav-find" id="navFind" title="계산기·법령·용어를 한 번에 검색"><span class="nav-icon">⌕</span><span class="nav-text">통합 검색</span><kbd id="navKbd">Ctrl K</kbd></button></div><div class="nav-group" data-g="work"><button type="button" class="ng-head" aria-expanded="true" aria-controls="ng-work"><span>작업 흐름</span><i aria-hidden="true"></i></button><div class="nav-items" id="ng-work"><a href="#drawing" title="도면을 올리면 부하·차단기·전선을 검토해요"><span class="nav-icon">✦</span><span class="nav-text">AI 도면 분석</span><span class="new-badge">AI</span></a><a href="#risk" title="사진 표시·조치 내용으로 평가표를 만들어요"><span class="nav-icon">⚠</span><span class="nav-text">위험성 평가</span><span class="new-badge">NEW</span></a><a href="#reports" title="저장된 계산을 PDF·엑셀·Word로 내보내요"><span class="nav-icon">▤</span><span class="nav-text">계산 기록 · 보고서</span></a></div></div><div class="nav-group" data-g="calc"><button type="button" class="ng-head" aria-expanded="true" aria-controls="ng-calc"><span>전기 계산</span><i aria-hidden="true"></i></button><div class="nav-items" id="ng-calc"><a href="#calcs" title="전기 계산기 12종 전체 보기"><span class="nav-icon">▦</span><span class="nav-text">계산기 모음</span></a><a href="#power" title="아는 값만 넣으면 나머지 수치를 구해요"><span class="nav-icon">ϟ</span><span class="nav-text">전력 · 전류</span></a><a href="#wire" title="부하 전류에 맞는 규격과 조건을 확인해요"><span class="nav-icon">⌁</span><span class="nav-text">전선 · 차단기</span></a></div></div><div class="nav-group" data-g="ref"><button type="button" class="ng-head" aria-expanded="true" aria-controls="ng-ref"><span>안전 · 기술자료</span><i aria-hidden="true"></i></button><div class="nav-items" id="ng-ref"><a href="#safety" title="작업 전부터 마무리까지 점검표예요"><span class="nav-icon">✓</span><span class="nav-text">안전 점검</span></a><a href="#law" title="KEC·산업안전보건법 등 따르는 기준"><span class="nav-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.2 5.2 7.7 4.6 3.8 4.8v13.5c3.9-.2 6.4.4 8.2 1.8 1.8-1.4 4.3-2 8.2-1.8V4.8c-3.9-.2-6.4.4-8.2 1.8z"/><path d="M12 6.6v13.5"/></svg></span><span class="nav-text">적용 법령·기준</span></a><a href="#lookup" title="산업 설비 전기 사양 찾기"><span class="nav-icon">⌕</span><span class="nav-text">설비 사양 찾기</span></a><a href="#ref" title="계산 공식과 전기 용어 정리"><span class="nav-icon">≡</span><span class="nav-text">공식과 용어</span></a></div></div><div class="nav-group nav-single"><div class="nav-items"><a href="#plans" title="Free와 Pro 체험(월 3회) 안내"><span class="nav-icon">◈</span><span class="nav-text">구독 플랜</span></a></div></div></nav>
+  <nav aria-label="도구 탐색"><div class="nav-top"><a href="#home" title="작업 흐름과 최근 작업을 한눈에"><span class="nav-icon">⌂</span><span class="nav-text">시작하기</span></a></div><div class="nav-group" data-g="work"><button type="button" class="ng-head" aria-expanded="true" aria-controls="ng-work"><span>작업 흐름</span><i aria-hidden="true"></i></button><div class="nav-items" id="ng-work"><a href="#drawing" title="도면을 올리면 부하·차단기·전선을 검토해요"><span class="nav-icon">✦</span><span class="nav-text">AI 도면 분석</span><span class="new-badge">AI</span></a><a href="#risk" title="사진 표시·조치 내용으로 평가표를 만들어요"><span class="nav-icon">⚠</span><span class="nav-text">위험성 평가</span><span class="new-badge">NEW</span></a><a href="#reports" title="저장된 계산을 PDF·엑셀·Word로 내보내요"><span class="nav-icon">▤</span><span class="nav-text">계산 기록 · 보고서</span></a></div></div><div class="nav-group" data-g="calc"><button type="button" class="ng-head" aria-expanded="true" aria-controls="ng-calc"><span>전기 계산</span><i aria-hidden="true"></i></button><div class="nav-items" id="ng-calc"><a href="#calcs" title="전기 계산기 12종 전체 보기"><span class="nav-icon">▦</span><span class="nav-text">계산기 모음</span></a></div></div><div class="nav-group" data-g="ref"><button type="button" class="ng-head" aria-expanded="true" aria-controls="ng-ref"><span>안전 · 기술자료</span><i aria-hidden="true"></i></button><div class="nav-items" id="ng-ref"><a href="#safety" title="작업 전부터 마무리까지 점검표예요"><span class="nav-icon">✓</span><span class="nav-text">안전 점검</span></a><a href="#law" title="KEC·산업안전보건법 등 따르는 기준"><span class="nav-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.2 5.2 7.7 4.6 3.8 4.8v13.5c3.9-.2 6.4.4 8.2 1.8 1.8-1.4 4.3-2 8.2-1.8V4.8c-3.9-.2-6.4.4-8.2 1.8z"/><path d="M12 6.6v13.5"/></svg></span><span class="nav-text">적용 법령·기준</span></a><a href="#lookup" title="산업 설비 전기 사양 찾기"><span class="nav-icon">⌕</span><span class="nav-text">설비 사양 찾기</span></a><a href="#ref" title="계산 공식과 전기 용어 정리"><span class="nav-icon">≡</span><span class="nav-text">공식과 용어</span></a></div></div><div class="nav-group nav-single"><div class="nav-items"><a href="#plans" title="Free와 Pro 체험(월 3회) 안내"><span class="nav-icon">◈</span><span class="nav-text">구독 플랜</span></a></div></div></nav>
   <div class="side-bottom"><span class="status-dot"></span><div><b>참고용 워크스페이스</b><small>최종 판단은 전문가와 함께</small></div></div>
 </aside><div class="scrim" id="scrim"></div>
 <header class="topbar"><button id="menuButton" class="menu-button" aria-label="메뉴 열기" aria-expanded="false">☰</button><div class="breadcrumb"><span>워크스페이스</span><span class="crumb-divider">/</span><b id="pageTitle">시작하기</b></div><span class="top-status"><span class="status-dot"></span> 브라우저에서 처리</span></header>
@@ -653,7 +675,7 @@ main input[type=search]:focus-visible,main input[type=text]:focus-visible,main i
 <div class="map3d" id="editMap"><p class="map-msg">지도를 준비하는 중입니다…</p></div>
 <div class="map-links" id="locLinks"></div><p class="hint">드래그로 이동, 오른쪽 버튼 드래그나 두 손가락으로 회전·기울이기. 왼쪽 위 버튼으로 2D·3D를 바꿉니다. 행정구역(2018, 행정동)과 Natural Earth의 고속도로·주요 도로·철도·하천·시가지를 그린 지도라 골목길과 건물은 없습니다. 빨간 핀은 직접 누르거나 주소 검색 좌표로 정한 지점, 회색 핀은 동 중심 추정 위치입니다. 건물 단위 확인과 길찾기는 카카오맵·네이버지도 버튼으로 엽니다.</p>
 </div>
-<div class="share-side"><div id="bizRoot"></div><div class="card"><div class="card-heading"><div><p class="overline">07 / QR CODE</p><h3>등록하고 QR코드 만들기</h3><p>담을 페이지와 내용을 고르면 이 위치에 등록하고, 휴대폰으로 찍었을 때 그 도면이 바로 열리는 QR코드를 만듭니다. 도면 없이 위치만 등록할 수도 있어요.</p></div><span class="outline-icon">▦</span></div>
+<div class="share-side"><div id="bizRoot"></div><div class="card"><div class="card-heading"><div><p class="overline">07 / QR CODE</p><h3>등록하고 QR코드 만들기</h3><p class="kp">담을 페이지와 내용을 고르면 이 위치에 등록하고, 휴대폰으로 찍었을 때<br>그 도면이 바로 열리는 QR코드를 만듭니다.<br>도면 없이 위치만 등록할 수도 있어요.</p></div><span class="outline-icon">▦</span></div>
 <div class="f"><label for="qrTitle">도면 이름</label><input id="qrTitle" type="text" maxlength="80" placeholder="예: 광교 상가 1층 전등 평면도"></div>
 <div class="f2"><div class="f"><label for="qrSite">현장명 (선택)</label><input id="qrSite" type="text" maxlength="60" placeholder="예: 광교 물류센터" autocomplete="off"></div><div class="f"><label for="qrCompany">회사명 (선택)</label><input id="qrCompany" type="text" maxlength="60" placeholder="예: ○○건설" autocomplete="off"></div></div>
 <div class="opt-head"><b>QR에 담을 페이지</b><button type="button" class="small-button" id="qrAll">전체 선택</button></div>
@@ -1662,8 +1684,8 @@ window.addEventListener('saema:auth',()=>{if(!isViewer()&&!sGet())showLogin()});
 <script src="/lib/plan.js?v=4" defer></script>
 <script src="/lib/saema-app.js?v=7" defer></script>
 <script src="/lib/study.js?v=2" defer></script>
-<script src="/lib/risk.js?v=14" defer></script>
-<script src="/lib/biz.js?v=1" defer></script>
+<script src="/lib/risk.js?v=15" defer></script>
+<script src="/lib/biz.js?v=3" defer></script>
 <script src="/lib/plans.js?v=1" defer></script>
 <script>
 (function(){
