@@ -106,7 +106,7 @@
     }
     lawStrip.innerHTML = items.slice(0, 4).map((it) => `
       <div class="law-chip">
-        <span class="pill pill-info" style="margin-bottom:8px;">${escapeHtml(it.tag)}</span>
+        <span class="pill pill-accent" style="margin-bottom:8px;">${escapeHtml(it.tag)}</span>
         <strong>${escapeHtml(it.title)}</strong>
         <span>${escapeHtml(it.meta)}</span>
       </div>
