@@ -604,6 +604,24 @@ main input[type=search]:focus-visible,main input[type=text]:focus-visible,main i
 })();
 </script>
 <script src="/lib/auth.js?v=2"></script>
+<style id="calcUnify">
+/* 계산기 통일: 단상·3상 선택은 안전 점검 필터와 같은 옅은 오렌지 탭, 계산 버튼은 결과 복사와 같은 오렌지, 결과값은 크고 굵게 */
+main .seg[class]{border:1px solid #efd3bd;border-radius:10px;background:#fdf3ea;padding:4px;gap:4px}
+main .seg[class] button{background:transparent;color:#a8602f;font-size:15px;font-weight:600;border-radius:7px;margin:0;justify-content:center;text-align:center;line-height:1.25}
+main .seg[class] button:hover{background:#fae4d2}
+main .seg[class] button+button::before{content:"";position:absolute;left:-3px;top:22%;bottom:22%;width:1.5px;border-radius:1px;background:#e3b796}
+main .seg[class] button[aria-pressed=true]{background:#d58b5e;color:#fff;font-weight:700}
+main .f .seg.seg-sel{margin:0;padding:2px}
+main .f .seg.seg-sel{width:100%;box-sizing:border-box}
+main .f .seg.seg-sel button{flex:1;min-height:34px!important;height:34px!important;font-size:14px;white-space:nowrap}
+#pGo,#dGo,#wGo,#cGo,#sGo,#mGo,#ldGo,#tGo,#lsGo,#stGo{background:var(--amber)!important;border-color:var(--amber)!important;color:#0f1b26!important}
+.meter .m em{font-size:25px!important;font-weight:800!important}
+@media (max-width:560px){.meter .m em{font-size:22px!important}}
+#plans .pl-bill{background:#fdf3ea!important;border:1px solid #efd3bd;padding:3px!important}
+#plans .pl-bill button{font-size:15px!important;font-weight:700!important;padding:5px 18px!important;color:#a8602f!important}
+#plans .pl-bill button:hover{background:#fae4d2}
+#plans .pl-bill button.on{background:#d58b5e!important;color:#fff!important;box-shadow:none!important}
+</style>
 </head>
 <body>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtitle">
@@ -1857,6 +1875,28 @@ function mountBasis(){const box=$('studyBox');if(!box||$('kecb'))return;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountBasis);else mountBasis();
 })();
 
+</script>
+<script>
+/* 계산기 상(단상·3상) 고르기를 버튼 탭으로 보여 줘요. 실제 값은 숨긴 select에 그대로 넣어서 계산 코드는 바꾸지 않아요. */
+(function () {
+  var IDS = ['dPh', 'wPh', 'cPh', 'mPh', 'tPh', 'lsPh'];
+  function build() {
+    IDS.forEach(function (id) {
+      var s = document.getElementById(id); if (!s || s.dataset.seg) return; s.dataset.seg = '1';
+      var g = document.createElement('div'); g.className = 'seg seg-sel'; g.setAttribute('role', 'group');
+      g.setAttribute('aria-label', (s.labels && s.labels[0] ? s.labels[0].textContent : '선택').trim());
+      [].forEach.call(s.options, function (o) { var b = document.createElement('button'); b.type = 'button'; b.textContent = o.text.replace(/\s*\([^)]*\)\s*$/, ''); b.title = o.text; b.dataset.v = o.value; g.appendChild(b); });
+      s.style.display = 'none'; s.setAttribute('aria-hidden', 'true'); s.tabIndex = -1; s.after(g);
+      var sync = function () { g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === s.value)); }); };
+      g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; s.value = b.dataset.v; s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true })); sync(); });
+      s.addEventListener('change', sync); s.__segSync = sync; sync();
+    });
+  }
+  function syncAll() { IDS.forEach(function (id) { var s = document.getElementById(id); if (s && s.__segSync) s.__segSync(); }); }
+  build(); document.addEventListener('DOMContentLoaded', build);
+  addEventListener('hashchange', function () { setTimeout(syncAll, 50); });
+  document.addEventListener('click', function () { setTimeout(syncAll, 0); }, true);
+})();
 </script>
 </body>
 </html>

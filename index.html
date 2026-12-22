@@ -9,7 +9,7 @@
   <meta property="og:description" content="KEC·산업안전보건법·중대재해처벌법 근거 인용 AI 안전 분석과 원클릭 문서 출력.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="assets/styles.css">
-<style>.section-head{max-width:1180px}.section-head h2,.section-head p{text-wrap:balance}.grid-2:has(>#trialForm){align-items:stretch!important}#trialForm{display:flex;flex-direction:column;justify-content:space-between}.hero-stat-row{grid-template-columns:repeat(3,auto);gap:12px;max-width:none;margin-top:10px}.hero-stat{min-height:72px;padding:16px 8px;border-radius:16px}.hero-stat span{font-size:.88rem;font-weight:700;line-height:1.45}.hero-visual .law-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin-top:12px}.hero-visual .law-chip{padding:16px 18px;border-radius:16px;box-shadow:0 4px 14px rgba(17,30,43,.05)}.hero-visual .law-chip .pill{display:inline-flex;width:auto}.hero-visual .law-chip strong{font-size:.95rem}@media(max-width:620px){.hero-visual .law-strip{grid-template-columns:1fr}}@media(max-width:620px){.hero-stat-row{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-stat span{font-size:.8rem;white-space:normal}}</style>
+<style>.section-head{max-width:1180px}.section-head h2,.section-head p{text-wrap:balance}.grid-2:has(>#trialForm){align-items:stretch!important}#trialForm{display:flex;flex-direction:column;justify-content:space-between}#t-phase{display:none}.seg-l{display:flex;gap:4px;padding:3px;border:1px solid #efd3bd;border-radius:10px;background:#fdf3ea}.seg-l button{position:relative;flex:1;min-height:42px;border:0;border-radius:7px;background:transparent;color:#a8602f;font:600 15px inherit;font-family:inherit;cursor:pointer}.seg-l button:hover{background:#fae4d2}.seg-l button+button::before{content:"";position:absolute;left:-3px;top:22%;bottom:22%;width:1.5px;border-radius:1px;background:#e3b796}.seg-l button[aria-pressed=true]{background:#d58b5e;color:#fff;font-weight:700}#trialOutput .result-kpi strong{font-size:1.6rem;font-weight:800;line-height:1.3}@media(max-width:620px){#trialOutput .result-kpi strong{font-size:1.35rem}}.hero-feats{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;row-gap:4px;width:100%;margin:16px 0 0;font-size:.92rem;font-weight:700;color:#c8692f}.hero-feats span{white-space:nowrap}.hero-feats span+span::before{content:"·";margin:0 9px;color:#e3a47a;font-weight:800}.hero-visual .law-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin-top:6px}.hero-visual .law-chip{padding:16px 18px;border-radius:16px;box-shadow:0 4px 14px rgba(17,30,43,.05)}.hero-visual .law-chip .pill{display:inline-flex;width:auto}.hero-visual .law-chip strong{font-size:.95rem}@media(max-width:620px){.hero-visual .law-strip{grid-template-columns:1fr}}@media(max-width:620px){.hero-feats{font-size:.88rem}.hero-feats span+span::before{margin:0 8px}}</style>
 
 </head>
 <body>
@@ -48,11 +48,6 @@
             <a class="btn btn-accent btn-lg" href="#trial">로그인 없이 바로 계산하기</a>
             <a class="btn btn-primary btn-lg" href="login.html?mode=signup&next=app.html%23drawing">로그인하고 AI 분석 3회 체험 →</a>
           </div>
-          <div class="hero-trust">
-            <span>✓ 계산기는 로그인 없이 바로 사용</span>
-            <span>✓ 로그인하면 매월 Pro 체험 3회</span>
-            <span>✓ 최종 판단은 전문가 확인 면책 명시</span>
-          </div>
         </div>
 
         <div class="hero-visual">
@@ -62,17 +57,13 @@
             <img class="hero-bolt" src="img/bolt.png" alt="" width="240" height="240" decoding="async">
             <span class="hero-floor" aria-hidden="true"></span>
           </div>
-          <div class="hero-stat-row">
-            <div class="hero-stat"><span>TBM·평가서 작성</span></div>
-            <div class="hero-stat"><span>PDF·Excel·Word 출력</span></div>
-            <div class="hero-stat"><span>법령·규정 체크 반영</span></div>
-          </div>
           <div class="law-strip" id="lawStrip">
         <div class="law-chip"><span class="pill pill-accent" style="margin-bottom:8px;">실시간 연동</span><strong>한국전기설비규정(KEC)</strong><span>공고 제2025-227호 · 시행 2026-01-05</span></div>
         <div class="law-chip"><span class="pill pill-accent" style="margin-bottom:8px;">실시간 연동</span><strong>전기설비기술기준</strong><span>고시 제2025-18호 · 시행 2025-10-01</span></div>
         <div class="law-chip"><span class="pill pill-accent" style="margin-bottom:8px;">AI 체크 포함</span><strong>산업안전보건법</strong><span>감전·활선·작업계획서 기준</span></div>
         <div class="law-chip"><span class="pill pill-accent" style="margin-bottom:8px;">AI 체크 포함</span><strong>중대재해처벌법</strong><span>안전보건 확보의무·이행 증빙</span></div>
       </div>
+          <p class="hero-feats"><span>TBM·평가서 작성</span><span>PDF·Excel·Word 출력</span><span>법령·규정 체크 반영</span></p>
         </div>
       </div>
     </section>
@@ -126,6 +117,7 @@
                   <option value="3" selected>3상 (3Φ)</option>
                   <option value="1">단상 (1Φ)</option>
                 </select>
+                <div class="seg-l" id="t-phase-seg" role="group" aria-label="상 구분"><button type="button" data-v="3" aria-pressed="true">3상 (3Φ)</button><button type="button" data-v="1" aria-pressed="false">단상 (1Φ)</button></div>
               </div>
               <div class="field">
                 <label for="t-voltage">공칭 전압 (V)</label>
@@ -152,7 +144,7 @@
                 <input id="t-drop" name="maxDropPct" type="number" step="0.5" min="1" max="10" value="3" required>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">KEC 기준 계산 실행</button>
+            <button type="submit" class="btn btn-accent" style="width:100%;">KEC 기준 계산 실행</button>
           </form>
 
           <div id="trialOutput" aria-live="polite"></div>
@@ -265,5 +257,14 @@
   <script src="assets/kec-engine.js" defer></script>
   <script src="lib/auth.js?v=2"></script>
   <script src="assets/landing.js" defer></script>
+<script>
+/* 무료 계산기 상 구분: 버튼 탭으로 고르고 값은 숨긴 select에 넣어요 (예시 넣기 버튼이 바꿔도 맞춰져요) */
+(function () {
+  var s = document.getElementById('t-phase'), g = document.getElementById('t-phase-seg'); if (!s || !g) return;
+  function sync() { g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === s.value)); }); }
+  g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; s.value = b.dataset.v; s.dispatchEvent(new Event('change', { bubbles: true })); sync(); });
+  s.addEventListener('change', sync); document.addEventListener('click', function () { setTimeout(sync, 0); }, true); sync();
+})();
+</script>
 </body>
 </html>
